@@ -1,5 +1,5 @@
-# استفاده از ایمیج آماده‌ی ComfyUI به عنوان پایه
-FROM yanwk/comfyui-boot:latest
+# استفاده از ایمیج رسمی و هماهنگ Vast.ai
+FROM vastai/comfy:v0.26.0-cuda-12.9-py312
 
 # ۱. دسترسی روت برای آپدیت سیستم و نصب ابزار unzip
 USER root
@@ -49,5 +49,5 @@ RUN cd /workspace/ComfyUI/models/loras && \
         fi; \
     done
 
-# برگرداندن دسترسی به یوزر اصلی (اختیاری ولی برای امنیت داکر توصیه میشه)
+# برگرداندن دسترسی به یوزر پیش‌فرض ایمیج Vast.ai
 USER 1000
